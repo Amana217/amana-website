@@ -34,7 +34,6 @@ const NAV = [
   ['./#services', 'Services', 'services'],
   ['leak.html', 'Leak Finder', 'leak'],
   ['roi.html', 'ROI Calculator', 'roi'],
-  ['toolkit.html', '<span class="lbl-full">Amana Revenue Toolkit</span><span class="lbl-short">Toolkit</span>', 'toolkit'],
 ];
 
 const PARTNERS = [
@@ -215,18 +214,6 @@ const STEPS = [
   ['Hand over', 'An engine that is well oiled and runs without us.', 'Final week'],
 ];
 
-const CHAPTERS = [
-  ['The revenue equation', 'Before you fix anything, know where your revenue actually comes from.'],
-  ['Talent', 'The engine is only ever as good as the people running it.'],
-  ['Enablement', 'Great people with no skills or system will always underperform good people with one.'],
-  ['Marketing and demand', 'Sales cannot close what marketing does not create.'],
-  ['Sales', 'A sales process nobody follows is not a process. It is hope, and hope is not a strategy.'],
-  ['Customer success', 'The cheapest revenue you will ever win is from customers you already have. It is worth 20 times net new.'],
-  ['The foundations', 'Great pillars on weak foundations will still fall over.'],
-  ['Measure anything, but not everything', 'What gets measured gets done. Focus is key.'],
-  ['Commission planning and targeting', 'Incentivise the right way, and pay your people what they deserve. Don&rsquo;t pay for nothing.'],
-];
-
 const WANTS = [
   { id: 'fix', want: 'Find and fix what is holding growth back' },
   { id: 'retained', want: 'Have senior commercial leadership, without a full-time hire' },
@@ -234,7 +221,6 @@ const WANTS = [
   { id: 'mentoring', want: 'Make my sales leaders, or myself, sharper' },
   { id: 'talent', want: 'Hire right, and onboard so they succeed' },
   { id: 'team-development', want: 'Develop my whole sales team' },
-  { id: 'toolkit', want: 'Understand what makes a revenue engine work' },
   { id: 'talk', want: 'Talk it through first' },
 ];
 
@@ -272,12 +258,6 @@ const panelFor = (w) => {
     doList: ['One to one sessions for first line managers through to VP', 'Pipeline reviews, deal strategy, hiring and tough conversations, and much more', 'Join a team meeting where it helps', 'Rhythm set after a short assessment'],
     getList: ['A more confident leader who makes better calls', 'Strip the emotion out of it', 'A team that hits its number more often'], detail: 'mentoring.html' });
   if (w.id === 'talent' || w.id === 'team-development') { const sv = svc(w.id); return panel({ eyebrow: sv.rhythm, h: sv.name, forText: sv.intro, doList: sv.doList, getList: sv.getList, detail: `${sv.id}.html` }); }
-  if (w.id === 'toolkit') return `
-      <p class="eyebrow">Included with every engagement</p>
-      <h3>The Principles of the Revenue Engine</h3>
-      <p class="for"><b>Building your supercar.</b> How to build a commercial engine that converts. Five pillars, three foundations, and the numbers that prove it is working.</p>
-      <ul class="ticks">${CHAPTERS.map(c => `<li>${c[0]}</li>`).join('')}</ul>
-      <div class="btn-row"><a class="btn" href="toolkit.html">See the toolkit</a><a class="btn ghost" href="${CALENDLY}" target="_blank" rel="noopener">${TALK20}</a></div>`;
   return `
       <p class="eyebrow">Free &middot; No sales pitch</p>
       <h3>Start with a conversation.</h3>
@@ -525,109 +505,6 @@ ${cta()}`,
   });
 });
 
-// TOOLKIT: the high level view, tied to The Amana Way
-const engine = `
-<figure class="engine" aria-label="The revenue engine">
-  <div class="eng-platform"><span class="eng-tag">Your platform</span><div><span>Products</span><span>Services</span><span>Data &amp; insight</span></div></div>
-  <div class="eng-band">The revenue engine</div>
-  <div class="eng-pillars">${[['Talent acquisition', 'Recruitment and onboarding'], ['Sales enablement', 'Learning and development'], ['Marketing', 'Demand generation'], ['Sales', 'Business development'], ['Customer success', 'Account management']].map(([a, b]) => `<div class="eng-pillar"><strong>${a}</strong><span>${b}</span></div>`).join('')}</div>
-  <p class="eng-label">Built on three foundations</p>
-  <div class="eng-founds">${[['Sales tools', 'The tech stack'], ['Standard operating procedures', 'Repeatable &amp; scalable'], ['Revenue operations', 'The data room, your CRM']].map(([a, b]) => `<div class="eng-found"><strong>${a}</strong><span>${b}</span></div>`).join('')}</div>
-  <div class="eng-measure"><strong>Measure everything with total clarity</strong><span>Lead and lag indicators for every pillar. CAC, LTV, payback, retention.</span></div>
-</figure>`;
-pages.push({
-  file: 'toolkit.html', nav: 'toolkit', title: 'The Principles of the Revenue Engine | Amana Growth Partners',
-  desc: 'The Principles of the Revenue Engine. Building your supercar. Five pillars, three foundations and the numbers that prove it is working. The framework behind The Amana Way.',
-  body: `
-<section class="tk-hero">
-  <div class="wrap hero-grid">
-    <div class="stack-lg">
-      <p class="eyebrow">Amana Revenue Toolkit</p>
-      <h1>The Principles of the Revenue Engine</h1>
-      <p class="tk-car">Building your supercar.</p>
-    </div>
-    <div class="intro">
-      <p>How to build a revenue machine that converts, and how to know it is working. It&rsquo;s the same framework we use with every customer.</p>
-      <div class="btn-row"><a class="btn" href="#engine">See the engine</a><a class="btn ghost" href="${CALENDLY}" target="_blank" rel="noopener">${TALK20}</a></div>
-    </div>
-  </div>
-</section>
-
-<section class="band" style="border-top:1px solid var(--line)">
-  <div class="wrap cols-2">
-    <div class="stack"><p class="eyebrow">Why this exists</p><h2>Growth is rarely an effort problem.</h2></div>
-    <div class="stack">
-      <p class="lead-p">Most growth problems are not effort problems. The team is working hard. The founder is in every deal. Marketing is busy. Demand seems there. And still the number moves too slowly, or not at all.</p>
-      <p class="lead-p">In twenty years of building revenue engines, we have found the same thing every time. Growth comes from a small number of pillars working together, sitting on solid foundations, and measured honestly. Get those right and success follows. Get one wrong and the engine leaks.</p>
-      <p class="lead-p">The Principles of the Revenue Engine are our attempt to write that down in one place. It is free, it is practical, and it is the same framework we use with every customer.</p>
-    </div>
-  </div>
-</section>
-
-<section class="band mist" id="engine" style="scroll-margin-top:80px">
-  <div class="wrap">
-    <div class="section-head">
-      <div class="stack"><p class="eyebrow">The revenue engine</p><h2>Five pillars. Three foundations. Measured honestly.</h2></div>
-      <div class="stack">
-        <p class="muted lead">Any SaaS platform, whatever it sells, even with services and data, relies on the same five pillars.</p>
-        <p class="muted lead">Pair them with world class tools, repeatable procedures and a clean data room, then measure everything.</p>
-        <p class="muted lead">From there, it&rsquo;s about having a clearly defined commercial story that ensures decision makers must make a decision.</p>
-      </div>
-    </div>
-    ${engine}
-  </div>
-</section>
-
-<section class="band">
-  <div class="wrap">
-    <div class="section-head">
-      <div class="stack"><p class="eyebrow">The revenue equation</p><h2>Every number comes back to one line.</h2></div>
-      <p class="muted lead">Recurring revenue is the goal, and what you keep. Clear targeting is important, and to make that target we must look at four things.</p>
-    </div>
-    <div class="gap-model">
-      <div class="gm-row target"><span class="op"></span><span class="gm-box">What is the target</span></div>
-      <div class="gm-row"><span class="op">&minus;</span><span class="gm-box">What is already in the bag and guaranteed</span></div>
-      <div class="gm-row"><span class="op">+</span><span class="gm-box neg">What is at risk</span></div>
-      <div class="gm-row"><span class="op">&minus;</span><span class="gm-box">What is in the pipeline that we are confident will convert</span></div>
-      <div class="gm-row"><span class="op">=</span><span class="gm-box gap">What is the gap to target</span></div>
-      <div class="gm-row result"><span class="op">&rarr;</span><span class="gm-box ink">What additional pipeline do we have to build and close to make that gap</span></div>
-    </div>
-  </div>
-</section>
-
-<section class="band mist">
-  <div class="wrap">
-    <div class="section-head">
-      <div class="stack"><p class="eyebrow">Efficiency</p><h2>Growth has to pay for itself.</h2></div>
-      <p class="muted lead">Investors do not just ask how fast you are growing. They ask what it costs. Three numbers answer that.</p>
-    </div>
-    <div class="cols-3">
-      <div class="card"><span class="label">LTV : CAC</span><p class="big-n">3 : 1</p><p><b>At the very least.</b> What a customer is worth, against what it cost to win them. Three or better is healthy.</p></div>
-      <div class="card"><span class="label">CAC payback</span><p class="big-n">&lt; 12 to 18</p><p>Months to earn back the cost of winning a customer. Shorter means you can grow faster on less cash.</p></div>
-      <div class="card"><span class="label">Burn multiple</span><p class="big-n">&lt; 1.5</p><p>Cash burned for every unit of new recurring revenue. Lower is better.</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="band ink tight">
-  <div class="wrap stack-lg">
-    <p class="eyebrow" style="color:var(--sand)">Definition</p>
-    <p class="pull" style="color:var(--white);max-width:34ch">A commercial engine is the people, process, technology and data that turn a market into recurring revenue, predictably and at a cost you can afford.</p>
-  </div>
-</section>
-
-<section class="band">
-  <div class="wrap">
-    <div class="section-head">
-      <div class="stack"><p class="eyebrow">The principles</p><h2>9 chapters</h2></div>
-      <p class="muted lead">Each chapter covers why it matters, what great looks like, how to measure it, the principles, the warning signs and the tools. The full chapters are coming soon.</p>
-    </div>
-    <ol class="tk-grid static">${CHAPTERS.map(([a, b], i) => `<li><div><span class="n">${String(i + 1).padStart(2, '0')}</span><strong>${a}</strong><span class="muted">${b}</span></div></li>`).join('')}</ol>
-  </div>
-</section>
-${cta('Want an honest look at your engine?', 'Tell us where you are and where you want to get to. No sales pitch.', 'Let&rsquo;s talk. 20 to 30 minutes. Book now!')}`,
-});
-
 // ABOUT
 pages.push({
   file: 'about.html', nav: 'about', title: 'About Us | Amana Growth Partners',
@@ -773,8 +650,8 @@ for (const p of pages) {
 MODE = 'site';
 fs.writeFileSync(path.join(OUT_SITE, '_headers'), '/assets/*.css\n  Cache-Control: public, max-age=300\n/assets/*.jpg\n  Cache-Control: public, max-age=86400\n');
 fs.writeFileSync(path.join(OUT_SITE, '404.html'), fullDoc({ file: '404.html', nav: '', title: 'Page not found | Amana Growth Partners', desc: 'Page not found.', body: `<section class="page-hero"><div class="wrap stack-lg"><p class="eyebrow">404</p><h1>That page has moved.</h1><p class="lead muted">The site has been simplified. <a class="textlink" href="./">Go to the home page &rarr;</a></p></div></section>` }));
-// Redirects: old chapter pages to the toolkit, old service URL to the renamed page
-fs.writeFileSync(path.join(OUT_SITE, '_redirects'), ['revenue-equation', 'talent', 'enablement', 'marketing', 'sales', 'success', 'foundations', 'measure', 'eight-steps'].map(c => `/toolkit-${c}.html /toolkit.html 301`).join('\n') + '\n/hire-right /talent 301\n/local-sales-agent.html /middle-east-market-entry 301\n/local-sales-agent /middle-east-market-entry 301\n');
+// Redirects: retired toolkit pages to the home page, old service URL to the renamed page
+fs.writeFileSync(path.join(OUT_SITE, '_redirects'), ['revenue-equation', 'talent', 'enablement', 'marketing', 'sales', 'success', 'foundations', 'measure', 'eight-steps'].map(c => `/toolkit-${c}.html / 301`).join('\n') + '\n/toolkit.html / 301\n/toolkit / 301\n/hire-right /talent 301\n/local-sales-agent.html /middle-east-market-entry 301\n/local-sales-agent /middle-east-market-entry 301\n');
 // Search engine and AI crawler files
 for (const [f, txt] of Object.entries(SEO.crawlFiles(pages, SERVICES))) fs.writeFileSync(path.join(OUT_SITE, f), txt);
 console.log('built', pages.map(p => p.file).join(', '));

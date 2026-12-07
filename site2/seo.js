@@ -33,8 +33,6 @@ const META = {
     'Find out in 30 seconds what bad hires, stalled deals and admin are costing your sales engine. Free, with every figure backed by published research. GBP, USD and AED.'],
   'roi.html': ['Sales ROI Calculator, Free Revenue Growth Tool | Amana',
     'See what a stronger revenue engine could be worth to you. Enter your own numbers for three scenarios: higher win rate, bigger deals and more pipeline. Free, no sign up.'],
-  'toolkit.html': ['The Revenue Engine Toolkit, Principles of Growth | Amana',
-    'The principles behind a repeatable, scalable revenue engine. Five pillars, three foundations and how to measure everything, from Amana Growth Partners.'],
   'partners.html': ['Partners | Amana Growth Partners',
     'Specialist technology, transformation and recruitment partners we trust and bring in when your revenue engine needs them.'],
   'insights.html': ['Insights on Revenue Growth, UK & Middle East | Amana',
@@ -205,7 +203,6 @@ ${line('roi.html')}
 ## About
 
 ${line('about.html')}
-${line('toolkit.html')}
 ${line('partners.html')}
 ${arts.length ? `\n## Insights\n\n${arts.map(p => line(p.file)).join('\n')}\n` : ''}`;
   return { 'sitemap.xml': sitemap, 'robots.txt': robots, 'llms.txt': llms };
